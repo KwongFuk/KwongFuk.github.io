@@ -23,7 +23,18 @@
             <a href="#honors" class="opt">Honors</a>
             <a href="#experience">Experience</a>
         </nav>
-        <button class="modebtn" id="modebtn" type="button" aria-pressed="false" title="Black &amp; white version">B&amp;W</button>
+        <div class="tpick">
+            <button class="modebtn" id="tbtn" type="button" aria-expanded="false" aria-controls="tpanel">🎨 Theme</button>
+            <div class="tpanel" id="tpanel" hidden>
+                <div class="tlabel">Theme</div>
+                <div class="chips" data-key="theme"></div>
+                <div class="tlabel">Time of day <small>(US Eastern)</small></div>
+                <div class="chips" data-key="time"></div>
+                <div class="tlabel">Eye care</div>
+                <div class="chips" data-key="eye"></div>
+                <div class="tnow" id="tnow"></div>
+            </div>
+        </div>
     </div>
 </header>
 
@@ -42,7 +53,7 @@
             <a class="btn" href="https://scholar.google.com/citations?user=ElUItVsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
             <a class="btn" href="https://github.com/KwongFuk" target="_blank" rel="noopener">GitHub</a>
         </div>
-        <p class="greet">🎄 Season's Greetings &amp; Happy New Year</p>
+        <p class="greet"></p>
     </div>
 
     <section id="about">

@@ -1,52 +1,99 @@
-/* Seasonal / holiday / monochrome theme layer. Layout lives in style.css; this file only overrides tokens and adds light decoration.
-   html[data-season]  : default | winter        (set by theme.js from the visitor's local date)
-   html[data-holiday] : none | christmas         (Dec 20 – Jan 1)
-   html[data-weather] : clear | snow | rain      (current weather in Clemson, SC)
-   html[data-mono]    : on                       (black & white version, toggled in the bar) */
+/* Theme layer. Layout lives in style.css; this file only overrides colour tokens and adds light decoration.
+   html[data-theme-name] : default | spring | summer | autumn | winter | lny | halloween | thanksgiving | christmas
+   html[data-time]       : morning | noon | evening      (US Eastern time; evening = dark)
+   html[data-eye]        : on                            (eye-care: warm paper tones, low blue light, no animation)
+   Everything is chosen by theme.js (auto from the date/time in America/New_York, or the visitor's choice). */
 
-/* ---------- Winter: snowy ground, icy panels, violet kept as the accent ---------- */
-html[data-season=winter]{
+/* ---------- time of day: light in the morning and at noon, dark in the evening ---------- */
+html[data-time=morning],html[data-time=noon]{color-scheme:light}
+html[data-time=evening]{color-scheme:dark}
+
+html{--icon:"";--glow:light-dark(#efe6ff,#211a38)}
+body{background:radial-gradient(1100px 360px at 50% -120px,var(--glow),transparent 72%),var(--bg)}
+html[data-time=morning] body{background:
+  radial-gradient(900px 300px at 15% -110px,light-dark(#ffe6d6,transparent),transparent 70%),
+  radial-gradient(1100px 360px at 70% -120px,var(--glow),transparent 72%),var(--bg)}
+html[data-time=evening] body{background:
+  radial-gradient(1100px 380px at 50% -140px,var(--glow),transparent 72%),var(--bg)}
+
+.bar .name::before{content:var(--icon)}
+html:not([data-theme-name=default]) .bar .name::before{width:auto;height:auto;background:none;font-size:16px;line-height:1}
+
+/* ---------- seasons ---------- */
+html[data-theme-name=spring]{--icon:"🌸";
+  --bg:light-dark(#fcfdf8,#121611);--ink:light-dark(#1f2a22,#eef5ee);--soft:light-dark(#5a6a5e,#b5c6b8);--line:light-dark(#e6eee3,#26322a);
+  --lav:light-dark(#fcecf3,#2a1a24);--mint:light-dark(#eaf7ea,#15261a);--peach:light-dark(#fff4e6,#2a2117);--card:light-dark(#ffffff,#18201a);
+  --vio:light-dark(#b8336f,#ff9cc6);--vioFill:light-dark(#c8427f,#e0679f);--vioSoft:light-dark(#fbe0ec,#3a1f2e);
+  --mintInk:light-dark(#2d8a4e,#86dca0);--peachInk:light-dark(#b8661a,#ffbe7a);--glow:light-dark(#fde3ee,#2b1c28)}
+html[data-theme-name=summer]{--icon:"☀️";
+  --bg:light-dark(#fbfeff,#0c1618);--ink:light-dark(#122a30,#eaf7fa);--soft:light-dark(#4f6b72,#a9c7ce);--line:light-dark(#dff0f3,#1f3338);
+  --lav:light-dark(#e4f6f9,#122a30);--mint:light-dark(#fff7d6,#29240f);--peach:light-dark(#ffeedd,#2c1d12);--card:light-dark(#ffffff,#11201f);
+  --vio:light-dark(#087f8f,#6fdbe8);--vioFill:light-dark(#0b8fa0,#2bb3c4);--vioSoft:light-dark(#d4f1f5,#173a40);
+  --mintInk:light-dark(#9a6b00,#ffd76a);--peachInk:light-dark(#c9581a,#ffad7a);--glow:light-dark(#d9f4fb,#0f2d36)}
+html[data-theme-name=autumn]{--icon:"🍂";
+  --bg:light-dark(#fffaf3,#17120d);--ink:light-dark(#2e2117,#f6ede3);--soft:light-dark(#6f5d4d,#c9b8a6);--line:light-dark(#f1e5d6,#33281e);
+  --lav:light-dark(#fdf0e1,#2b2016);--mint:light-dark(#f6f1dc,#262313);--peach:light-dark(#fbe6dc,#2e1a14);--card:light-dark(#ffffff,#1e1812);
+  --vio:light-dark(#b9521a,#ffab70);--vioFill:light-dark(#c75d22,#e07a3a);--vioSoft:light-dark(#fbe1cd,#3a2416);
+  --mintInk:light-dark(#82680f,#e3cb6b);--peachInk:light-dark(#a3341f,#ff9a83);--glow:light-dark(#fde4cb,#30200f)}
+html[data-theme-name=winter],html[data-theme-name=christmas]{--icon:"❄️";
   --bg:light-dark(#f8fafe,#0e1322);--ink:light-dark(#1a2033,#eef1fb);--soft:light-dark(#566079,#b4bdd6);--line:light-dark(#e1e7f3,#252d45);
   --lav:light-dark(#eeeefe,#1b1d36);--mint:light-dark(#e7f3fb,#132234);--peach:light-dark(#f1f2fa,#1d2033);--card:light-dark(#ffffff,#161c2e);
   --vio:light-dark(#5a3ccf,#b4a2ff);--vioFill:light-dark(#6a4ad8,#8a72f0);--vioSoft:light-dark(#e4defb,#2a2650);
-  --mintInk:light-dark(#1f6fa8,#8cc8f2);--peachInk:light-dark(#4b5578,#c3cae4);
-  --shadow:light-dark(0 6px 22px rgba(60,80,160,.10),0 6px 22px rgba(0,0,0,.4));
-}
-html[data-season=winter] body{
-  background:
-    radial-gradient(1200px 380px at 50% -120px,light-dark(#e6edfb,#1a2340),transparent 70%),
-    var(--bg);
-}
-html[data-season=winter] .bar .name::before{content:"❄";width:auto;height:auto;background:none;color:var(--vio);font-size:16px;line-height:1}
+  --mintInk:light-dark(#1f6fa8,#8cc8f2);--peachInk:light-dark(#4b5578,#c3cae4);--glow:light-dark(#e3ebfb,#1a2340)}
 
-/* ---------- Christmas: small red / green touches on top of winter ---------- */
-html[data-holiday=christmas]{
+/* ---------- holidays ---------- */
+html[data-theme-name=christmas]{--icon:"🎄";
+  --vio:light-dark(#b52b36,#ff8f98);--vioFill:light-dark(#c3343f,#d9535d);--vioSoft:light-dark(#fbe0e2,#3a1b20);
   --peach:light-dark(#fdeeee,#2c1719);--peachInk:light-dark(#b8323a,#ff9a9f);
-  --mint:light-dark(#e8f5ec,#13241a);--mintInk:light-dark(#1d7a45,#7fd9a3);
-}
-html[data-holiday=christmas] .tags span:nth-child(3){background:var(--peach);color:var(--peachInk)}
+  --mint:light-dark(#e8f5ec,#13241a);--mintInk:light-dark(#1d7a45,#7fd9a3)}
+html[data-theme-name=lny]{--icon:"🏮";
+  --bg:light-dark(#fffaf5,#1a0d0d);--ink:light-dark(#2d1414,#fbeeee);--soft:light-dark(#71504c,#d2b2ad);--line:light-dark(#f5e2dc,#3a1d1d);
+  --lav:light-dark(#fdeceb,#2e1414);--mint:light-dark(#fff5d9,#2b2210);--peach:light-dark(#fdeee4,#2e1a12);--card:light-dark(#ffffff,#221010);
+  --vio:light-dark(#c4122f,#ff7d8c);--vioFill:light-dark(#d01c36,#e0384f);--vioSoft:light-dark(#fddbdf,#4a1a22);
+  --mintInk:light-dark(#a37400,#ffd25c);--peachInk:light-dark(#c4122f,#ff8f7a);--glow:light-dark(#ffe0d6,#3a1214)}
+html[data-theme-name=halloween]{--icon:"🎃";
+  --bg:light-dark(#fffaf4,#120f17);--ink:light-dark(#241a2e,#f3eefa);--soft:light-dark(#625573,#bdb1cc);--line:light-dark(#efe6f3,#2a2236);
+  --lav:light-dark(#f2eafb,#1f1830);--mint:light-dark(#fff0e0,#2b1c10);--peach:light-dark(#efe9f6,#1d1828);--card:light-dark(#ffffff,#1a1522);
+  --vio:light-dark(#d5600f,#ff9a3d);--vioFill:light-dark(#e06b14,#f07c22);--vioSoft:light-dark(#ffe3cc,#3a2414);
+  --mintInk:light-dark(#c25a10,#ffae5c);--peachInk:light-dark(#5b2c91,#c9a3ff);--glow:light-dark(#ffe6cf,#2a1838)}
+html[data-theme-name=thanksgiving]{--icon:"🍁";
+  --bg:light-dark(#fffaf2,#18120c);--ink:light-dark(#2f2116,#f7ede1);--soft:light-dark(#6f5c48,#cbb8a2);--line:light-dark(#f1e4d2,#34281c);
+  --lav:light-dark(#f7ecdf,#2a2016);--mint:light-dark(#f4f0dc,#262212);--peach:light-dark(#fbe7d9,#2e1b12);--card:light-dark(#ffffff,#1f1811);
+  --vio:light-dark(#a24a1a,#ffa66a);--vioFill:light-dark(#b0541f,#d4733a);--vioSoft:light-dark(#f8dcc6,#3a2414);
+  --mintInk:light-dark(#7a6516,#e0c870);--peachInk:light-dark(#9a3a1b,#ff9877);--glow:light-dark(#fbe0c4,#2e1e10)}
+
+/* holiday greeting under the hero buttons */
 .greet{display:none}
-html[data-holiday=christmas] .greet{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:500 14px Fredoka,sans-serif;color:var(--peachInk);background:var(--peach);border-radius:999px;padding:5px 14px}
+html[data-greet] .greet{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:500 14px Fredoka,sans-serif;color:var(--peachInk);background:var(--peach);border-radius:999px;padding:5px 14px}
 
-/* ---------- Snow canvas ---------- */
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+/* ---------- eye-care: warm paper, softer contrast, low blue light; wins over every theme ---------- */
+html[data-eye=on]{--icon:"🌿";
+  --bg:light-dark(#f4ecd8,#1e1a14);--ink:light-dark(#3a3226,#e6dcc8);--soft:light-dark(#6e6352,#b5a98f);--line:light-dark(#e4d9bf,#352e24);
+  --lav:light-dark(#ede3cb,#26211a);--mint:light-dark(#e6e7cc,#23241a);--peach:light-dark(#efe0c6,#2a2219);--card:light-dark(#faf4e6,#24201a);
+  --vio:light-dark(#6b5a2e,#d8c08a);--vioFill:light-dark(#7a6838,#a89060);--vioSoft:light-dark(#e6dbbd,#332c20);
+  --mintInk:light-dark(#5b6a2e,#c4cf94);--peachInk:light-dark(#8a5a2a,#e0b88a);--glow:transparent;--shadow:none}
+html[data-eye=on] body{background:var(--bg)}
+html[data-eye=on] .thumb{background:light-dark(#fbf6ea,#d9d0bd)}
+html[data-eye=on] .thumb img{filter:sepia(.18) brightness(.97)}
+html[data-eye=on] .pub{border:1px solid var(--line)}
+html[data-eye=on] #fx{display:none}
 
-/* ---------- Theme toggle in the bar ---------- */
+/* ---------- particles canvas ---------- */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ---------- theme picker ---------- */
+.tpick{position:relative}
 .modebtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 13px Fredoka,sans-serif;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
 .modebtn:hover{border-color:var(--vioFill);color:var(--vio)}
-.modebtn:focus-visible{outline:3px solid var(--vioFill);outline-offset:2px}
-
-/* ---------- Black & white version (wins over every season / holiday) ---------- */
-html[data-mono=on]{
-  --bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#555555,#b0b0b0);--line:light-dark(#e3e3e3,#2a2a2a);
-  --lav:light-dark(#f3f3f3,#1b1b1b);--mint:light-dark(#f3f3f3,#1b1b1b);--peach:light-dark(#f3f3f3,#1b1b1b);--card:light-dark(#ffffff,#161616);
-  --vio:light-dark(#111111,#f2f2f2);--vioFill:light-dark(#111111,#f2f2f2);--vioSoft:light-dark(#e9e9e9,#262626);
-  --mintInk:var(--ink);--peachInk:var(--ink);--shadow:none;
-}
-html[data-mono=on] body{background:var(--bg)}
-html[data-mono=on] .btn.v,html[data-mono=on] .plinks a.code{color:var(--bg)}
-html[data-mono=on] .thumb img{filter:grayscale(1)}
-html[data-mono=on] .pub{border:1px solid var(--line)}
-html[data-mono=on] .bar .name::before{content:"";width:11px;height:11px;background:var(--ink);border-radius:50%}
-html[data-mono=on] .greet{background:transparent;border:1px solid var(--line);color:var(--ink)}
-html[data-mono=on] #snow{display:none}
+.modebtn:focus-visible,.chips button:focus-visible{outline:3px solid var(--vioFill);outline-offset:2px}
+.tpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.16);padding:16px 16px 12px;z-index:20}
+.tpanel[hidden]{display:none}
+.tlabel{font:600 12px Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:2px 0 8px}
+.tlabel small{text-transform:none;letter-spacing:0;font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chips button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:500 13px Nunito,sans-serif;padding:4px 11px;min-height:32px;cursor:pointer}
+.chips button:hover{border-color:var(--vioFill)}
+.chips button[aria-pressed=true]{background:var(--vioFill);border-color:var(--vioFill);color:#fff}
+html[data-eye=on] .chips button[aria-pressed=true]{color:var(--bg)}
+.tnow{font-size:12.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px}
+html[data-eye=on] .bar .name::before{width:auto;height:auto;background:none;font-size:16px;line-height:1}

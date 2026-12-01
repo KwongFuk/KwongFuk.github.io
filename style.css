@@ -83,8 +83,12 @@ section > p{margin-bottom:12px;max-width:800px}
 .award{background:var(--lav);border-radius:20px;padding:16px 22px;display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
 .award .t{font:600 15px Fredoka,sans-serif;color:var(--vio)}
 
-footer{color:var(--soft);font-size:13.5px;padding:30px 16px 40px;text-align:center;border-top:1px solid var(--line);margin-top:24px}
-footer img{vertical-align:middle;margin-bottom:6px}
+footer{padding:28px 16px 40px;border-top:1px solid var(--line);margin-top:24px}
+.foot{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 18px;color:var(--soft);font:500 13.5px Nunito,sans-serif}
+.foot .where::before{content:"·";margin-right:18px;opacity:.6}
+.visits{display:inline-flex;align-items:center;gap:6px;background:var(--lav);color:var(--vio);border-radius:999px;padding:4px 12px;font:600 13px Fredoka,sans-serif}
+.visits[hidden]{display:none}
+.visits b{font-weight:700;font-variant-numeric:tabular-nums}
 
 @media(max-width:760px){
   .wrap{padding-inline:16px}

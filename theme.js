@@ -246,8 +246,22 @@
   apply();
   document.addEventListener('DOMContentLoaded', function () {
     var b = document.getElementById('dm'); if (b) b.addEventListener('click', toggleScheme);
-    cur = {}; apply(); weather();
+    cur = {}; apply(); weather(); visits();
   });
+
+  // ---------- visit counter (Abacus; one hit per browser session, shown only if the request works) ----------
+  function visits() {
+    var el = document.getElementById('visits'); if (!el || !window.fetch) return;
+    var seen = false; try { seen = sessionStorage.getItem('gg-visit') === '1'; } catch (e) {}
+    fetch('https://abacus.jasoncameron.dev/' + (seen ? 'get' : 'hit') + '/kwongfuk.github.io/visits')
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (!j || typeof j.value !== 'number' || j.value < 0) return;
+        try { sessionStorage.setItem('gg-visit', '1'); } catch (e) {}
+        el.querySelector('b').textContent = j.value.toLocaleString('en-US'); el.hidden = false;
+      })
+      .catch(function () {});
+  }
   setInterval(apply, 5 * 60 * 1000);
   window.__autoTheme = autoTheme;
 })();

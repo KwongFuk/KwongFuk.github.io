@@ -7,161 +7,134 @@
     <meta name="description" content="Guangfu Guo — Ph.D. student at Clemson University working on efficient attention architectures and continuous language models.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <nav class="topnav">
-        <div class="nav-inner">
-            <a href="#" class="nav-name">Guangfu Guo</a>
-            <div class="nav-links">
-                <a href="#about">About</a>
-                <a href="#publications">Publications</a>
-                <a href="#honors">Honors</a>
-                <a href="#experience">Experience</a>
-            </div>
+<header class="bar">
+    <div class="wrap">
+        <a href="#" class="name">Guangfu Guo</a>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#publications">Publications</a>
+            <a href="#honors" class="opt">Honors</a>
+            <a href="#experience">Experience</a>
+        </nav>
+    </div>
+</header>
+
+<main class="wrap">
+
+    <div class="hero">
+        <h1>Guangfu Guo</h1>
+        <p class="role">Ph.D. Student in Computer Science, <a href="https://www.clemson.edu" target="_blank" rel="noopener">Clemson University</a></p>
+        <div class="tags">
+            <span>Efficient AI</span>
+            <span>Flow Matching &amp; Diffusion Models</span>
+            <span>Reinforcement Learning</span>
         </div>
-    </nav>
-
-    <div class="layout">
-
-        <!-- Profile sidebar -->
-        <aside class="profile">
-            <div class="avatar" aria-hidden="true">GG</div>
-            <h1 class="profile-name">Guangfu Guo</h1>
-            <p class="profile-role">Ph.D. Student, Computer Science<br>Clemson University</p>
-            <ul class="profile-links">
-                <li><a href="mailto:gguo@clemson.edu">Email</a></li>
-                <li><a href="https://scholar.google.com/citations?user=ElUItVsAAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
-                <li><a href="https://github.com/KwongFuk" target="_blank" rel="noopener">GitHub</a></li>
-            </ul>
-        </aside>
-
-        <main class="content">
-
-            <!-- About -->
-            <section class="section" id="about">
-                <h2>About me</h2>
-                <p>
-                    I am a first-year Ph.D. student in Computer Science at <strong>Clemson University</strong>, advised by Prof. <a href="https://www.kunpengliu.com/home" target="_blank" rel="noopener">Kunpeng Liu</a> and Prof. <a href="https://people.computing.clemson.edu/~lcheng2/" target="_blank" rel="noopener">Long Cheng</a>.
-                </p>
-                <p>
-                    My research interests include <strong>Efficient AI</strong>, <strong>Flow Matching and Diffusion Models</strong>, and <strong>Reinforcement Learning</strong>.
-                </p>
-
-                <div class="focus">
-                    <div class="focus-title">Current focus</div>
-                    <div class="focus-grid">
-                        <div class="focus-item">
-                            <h3>Efficient Attention Architectures</h3>
-                            <p>Linear attention, gated delta networks and hybrid attention that keep quality while scaling to long contexts.</p>
-                        </div>
-                        <div class="focus-item">
-                            <h3>Continuous Language Models</h3>
-                            <p>Language modeling with flow matching and diffusion in continuous embedding space.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <p class="contact-note">
-                    I am happy to discuss research and open to collaboration — feel free to reach out at <a href="mailto:gguo@clemson.edu">gguo@clemson.edu</a>.
-                </p>
-            </section>
-
-            <!-- Publications -->
-            <section class="section" id="publications">
-                <h2>Selected Publications</h2>
-
-                <article class="pub">
-                    <a class="pub-thumb" href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener">
-                        <img src="images/deltaflow.jpg" alt="DeltaFlow architecture overview" loading="lazy">
-                    </a>
-                    <div class="pub-body">
-                        <span class="venue">AAAI 2027</span>
-                        <a class="pub-title" href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener">DeltaFlow: Noise-Adaptive Bidirectional Gated Delta Networks for Embedded Language Flows</a>
-                        <div class="pub-authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Linsey Pang, Weiran Yao, Haolin Chen, Kunpeng Liu, Long Cheng</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener">Paper</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pub">
-                    <a class="pub-thumb" href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener">
-                        <img src="images/nwm.jpg" alt="Navigation world model pipeline" loading="lazy">
-                    </a>
-                    <div class="pub-body">
-                        <span class="venue">BigData 2026</span>
-                        <a class="pub-title" href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener">Visual Representation and History Modeling for Navigation World Models</a>
-                        <div class="pub-authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Rui Liu, Yutong Chen, Kunpeng Liu, Long Cheng</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener">Paper</a>
-                            <a href="https://github.com/KwongFuk/nwm-rep-history" target="_blank" rel="noopener">Code</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pub">
-                    <a class="pub-thumb" href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener">
-                        <img src="images/svcot.jpg" alt="Structured sequential visual chain-of-thought framework" loading="lazy">
-                    </a>
-                    <div class="pub-body">
-                        <span class="venue">EMNLP 2026 Findings</span>
-                        <a class="pub-title" href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener">Beyond Static Visual Tokens: Structured Sequential Visual Chain-of-Thought Reasoning</a>
-                        <div class="pub-authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Yue Feng, Mingming Sun</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener">Paper</a>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="pub">
-                    <a class="pub-thumb" href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener">
-                        <img src="images/medvragent.jpg" alt="Med-VRAgent framework" loading="lazy">
-                    </a>
-                    <div class="pub-body">
-                        <span class="venue">EMNLP 2025</span>
-                        <a class="pub-title" href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener">Med-VRAgent: A Framework for Medical Visual Reasoning-Enhanced Agents</a>
-                        <div class="pub-authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Yue Feng</div>
-                        <div class="pub-links">
-                            <a href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener">Paper</a>
-                        </div>
-                    </div>
-                </article>
-            </section>
-
-            <!-- Honors -->
-            <section class="section" id="honors">
-                <h2>Honors &amp; Awards</h2>
-                <ul class="timeline">
-                    <li><span class="time">2026</span><span><strong>Robert M. Geist Endowed Fellowship Award</strong>, Clemson University</span></li>
-                </ul>
-            </section>
-
-            <!-- Experience -->
-            <section class="section" id="experience">
-                <h2>Experience</h2>
-                <ul class="timeline">
-                    <li><span class="time">2026 – Present</span><span><strong>Clemson University</strong>, Ph.D. Student</span></li>
-                    <li><span class="time">2025 – 2026</span><span><strong>Beijing Institute of Mathematical Sciences and Applications (BIMSA)</strong>, Research Intern</span></li>
-                    <li><span class="time">2024 – 2025</span><span><strong>University of Birmingham</strong>, Research Intern</span></li>
-                    <li><span class="time">2024 – 2025</span><span><strong>University of California, Los Angeles</strong>, Research Intern</span></li>
-                    <li><span class="time">2023 – 2024</span><span><strong>University of Bristol</strong>, M.S. in Computer Science</span></li>
-                    <li><span class="time">2021 – 2022</span><span><strong>Baidu Inc.</strong>, Algorithm Intern</span></li>
-                    <li><span class="time">2018 – 2022</span><span><strong>Central South University</strong>, B.E.</span></li>
-                </ul>
-            </section>
-
-        </main>
+        <div class="links">
+            <a class="btn v" href="mailto:gguo@clemson.edu">Email</a>
+            <a class="btn" href="https://scholar.google.com/citations?user=ElUItVsAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+            <a class="btn" href="https://github.com/KwongFuk" target="_blank" rel="noopener">GitHub</a>
+        </div>
     </div>
 
-    <footer class="footer">
+    <section id="about">
+        <h2>About me</h2>
         <p>
-            <img src="https://visitor-badge.laobi.icu/badge?page_id=kwongfuk.github.io&amp;left_text=Visitors" alt="Visitor count">
+            I am a first-year Ph.D. student in Computer Science at <strong>Clemson University</strong>, advised by Prof. <a href="https://www.kunpengliu.com/home" target="_blank" rel="noopener">Kunpeng Liu</a> and Prof. <a href="https://people.computing.clemson.edu/~lcheng2/" target="_blank" rel="noopener">Long Cheng</a>.
         </p>
-        <p>&copy; 2026 Guangfu Guo</p>
-    </footer>
+        <p>
+            My research interests include <strong>Efficient AI</strong>, <strong>Flow Matching and Diffusion Models</strong>, and <strong>Reinforcement Learning</strong>. My current work focuses on two directions:
+        </p>
+        <div class="focus">
+            <div>
+                <h3>Efficient Attention Architectures</h3>
+                <p>Linear attention, gated delta networks and hybrid attention that keep quality while scaling to long contexts.</p>
+            </div>
+            <div>
+                <h3>Continuous Language Models</h3>
+                <p>Language modeling with flow matching and diffusion in continuous embedding space.</p>
+            </div>
+        </div>
+        <p class="reach">
+            I am always happy to discuss research and open to collaboration — feel free to reach out at <a href="mailto:gguo@clemson.edu">gguo@clemson.edu</a>.
+        </p>
+    </section>
+
+    <section id="publications">
+        <h2>Selected Publications</h2>
+
+        <article class="pub">
+            <a class="thumb" href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener"><img src="images/deltaflow.jpg" alt="DeltaFlow architecture overview" loading="lazy"></a>
+            <div>
+                <span class="venue">AAAI 2027</span>
+                <a class="ptitle" href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener">DeltaFlow: Noise-Adaptive Bidirectional Gated Delta Networks for Embedded Language Flows</a>
+                <div class="authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Linsey Pang, Weiran Yao, Haolin Chen, Kunpeng Liu, Long Cheng</div>
+                <div class="plinks"><a href="https://arxiv.org/abs/2608.01240" target="_blank" rel="noopener">Paper</a></div>
+            </div>
+        </article>
+
+        <article class="pub">
+            <a class="thumb" href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener"><img src="images/nwm.jpg" alt="Navigation world model pipeline" loading="lazy"></a>
+            <div>
+                <span class="venue">BigData 2026</span>
+                <a class="ptitle" href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener">Visual Representation and History Modeling for Navigation World Models</a>
+                <div class="authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Rui Liu, Yutong Chen, Kunpeng Liu, Long Cheng</div>
+                <div class="plinks">
+                    <a href="https://arxiv.org/abs/2609.29555" target="_blank" rel="noopener">Paper</a>
+                    <a class="code" href="https://github.com/KwongFuk/nwm-rep-history" target="_blank" rel="noopener">Code</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="pub">
+            <a class="thumb" href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener"><img src="images/svcot.jpg" alt="Structured sequential visual chain-of-thought framework" loading="lazy"></a>
+            <div>
+                <span class="venue">EMNLP 2026 Findings</span>
+                <a class="ptitle" href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener">Beyond Static Visual Tokens: Structured Sequential Visual Chain-of-Thought Reasoning</a>
+                <div class="authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Yue Feng, Mingming Sun</div>
+                <div class="plinks"><a href="https://arxiv.org/abs/2603.26737" target="_blank" rel="noopener">Paper</a></div>
+            </div>
+        </article>
+
+        <article class="pub">
+            <a class="thumb" href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener"><img src="images/medvragent.jpg" alt="Med-VRAgent framework" loading="lazy"></a>
+            <div>
+                <span class="venue">EMNLP 2025</span>
+                <a class="ptitle" href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener">Med-VRAgent: A Framework for Medical Visual Reasoning-Enhanced Agents</a>
+                <div class="authors"><strong>Guangfu Guo</strong>, Xiaoqian Lu, Yue Feng</div>
+                <div class="plinks"><a href="https://arxiv.org/abs/2510.18424" target="_blank" rel="noopener">Paper</a></div>
+            </div>
+        </article>
+    </section>
+
+    <section id="honors">
+        <h2>Honors &amp; Awards</h2>
+        <div class="award"><span class="t">2026</span><span><strong>Robert M. Geist Endowed Fellowship Award</strong>, Clemson University</span></div>
+    </section>
+
+    <section id="experience">
+        <h2>Experience</h2>
+        <ul class="tl">
+            <li><span class="t">2026 – Present</span><span><strong>Clemson University</strong>, Ph.D. Student</span></li>
+            <li><span class="t">2025 – 2026</span><span><strong>Beijing Institute of Mathematical Sciences and Applications (BIMSA)</strong>, Research Intern</span></li>
+            <li><span class="t">2024 – 2025</span><span><strong>University of Birmingham</strong>, Research Intern</span></li>
+            <li><span class="t">2024 – 2025</span><span><strong>University of California, Los Angeles</strong>, Research Intern</span></li>
+            <li><span class="t">2023 – 2024</span><span><strong>University of Bristol</strong>, M.S. in Computer Science</span></li>
+            <li><span class="t">2021 – 2022</span><span><strong>Baidu Inc.</strong>, Algorithm Intern</span></li>
+            <li><span class="t">2018 – 2022</span><span><strong>Central South University</strong>, B.E.</span></li>
+        </ul>
+    </section>
+
+</main>
+
+<footer>
+    <p><img src="https://visitor-badge.laobi.icu/badge?page_id=kwongfuk.github.io&amp;left_text=Visitors" alt="Visitor count"></p>
+    <p>&copy; 2026 Guangfu Guo</p>
+</footer>
 
 </body>
 </html>

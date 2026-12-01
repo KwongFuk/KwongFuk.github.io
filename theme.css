@@ -46,7 +46,7 @@ html[data-theme-name=christmas]{--icon:"🎄";
   --vio:light-dark(#b52b36,#ff8f98);--vioFill:light-dark(#c3343f,#d9535d);--vioSoft:light-dark(#fbe0e2,#3a1b20);
   --peach:light-dark(#fdeeee,#2c1719);--peachInk:light-dark(#b8323a,#ff9a9f);
   --mint:light-dark(#e8f5ec,#13241a);--mintInk:light-dark(#1d7a45,#7fd9a3)}
-html[data-theme-name=lny]{--icon:"🏮";
+html[data-theme-name=lny],html[data-theme-name=lantern]{--icon:"🏮";
   --bg:light-dark(#fffaf5,#1a0d0d);--ink:light-dark(#2d1414,#fbeeee);--soft:light-dark(#71504c,#d2b2ad);--line:light-dark(#f5e2dc,#3a1d1d);
   --lav:light-dark(#fdeceb,#2e1414);--mint:light-dark(#fff5d9,#2b2210);--peach:light-dark(#fdeee4,#2e1a12);--card:light-dark(#ffffff,#221010);
   --vio:light-dark(#c4122f,#ff7d8c);--vioFill:light-dark(#d01c36,#e0384f);--vioSoft:light-dark(#fddbdf,#4a1a22);
@@ -81,19 +81,62 @@ html[data-eye=on] #fx{display:none}
 /* ---------- particles canvas ---------- */
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
-/* ---------- theme picker ---------- */
-.tpick{position:relative}
-.modebtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 13px Fredoka,sans-serif;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
-.modebtn:hover{border-color:var(--vioFill);color:var(--vio)}
-.modebtn:focus-visible,.chips button:focus-visible{outline:3px solid var(--vioFill);outline-offset:2px}
-.tpanel{position:absolute;right:0;top:calc(100% + 10px);width:min(340px,calc(100vw - 32px));background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:0 12px 36px rgba(0,0,0,.16);padding:16px 16px 12px;z-index:20}
-.tpanel[hidden]{display:none}
-.tlabel{font:600 12px Fredoka,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--soft);margin:2px 0 8px}
-.tlabel small{text-transform:none;letter-spacing:0;font-weight:500}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
-.chips button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;font:500 13px Nunito,sans-serif;padding:4px 11px;min-height:32px;cursor:pointer}
-.chips button:hover{border-color:var(--vioFill)}
-.chips button[aria-pressed=true]{background:var(--vioFill);border-color:var(--vioFill);color:#fff}
-html[data-eye=on] .chips button[aria-pressed=true]{color:var(--bg)}
-.tnow{font-size:12.5px;color:var(--soft);border-top:1px dashed var(--line);padding-top:10px}
 html[data-eye=on] .bar .name::before{width:auto;height:auto;background:none;font-size:16px;line-height:1}
+
+/* ---------- more holidays ---------- */
+html[data-theme-name=lantern]{--icon:"🏮";--glow:light-dark(#fff0c9,#3a2410)}
+html[data-theme-name=dragonboat]{--icon:"🐉";
+  --bg:light-dark(#f8fdf9,#0e1713);--ink:light-dark(#17291f,#e9f6ee);--soft:light-dark(#53695b,#a9c4b3);--line:light-dark(#dfeee4,#21342a);
+  --lav:light-dark(#e6f5ec,#132a1e);--mint:light-dark(#e5f3fa,#11232e);--peach:light-dark(#fdeee9,#2a1916);--card:light-dark(#ffffff,#13201a);
+  --vio:light-dark(#1f7a4a,#7fdca6);--vioFill:light-dark(#238a53,#3fae73);--vioSoft:light-dark(#d4efdf,#1a3a28);
+  --mintInk:light-dark(#2a6fa8,#8cc8f2);--peachInk:light-dark(#b83a2a,#ff9a83);--glow:light-dark(#d8f1e2,#143024)}
+html[data-theme-name=qixi]{--icon:"🌌";
+  --bg:light-dark(#fcfaff,#100e1f);--ink:light-dark(#221d3a,#efecfb);--soft:light-dark(#5e5878,#b9b3d6);--line:light-dark(#ebe6f7,#28233f);
+  --lav:light-dark(#efeafe,#1d1838);--mint:light-dark(#fdeaf3,#2a1628);--peach:light-dark(#fff3e3,#2a2114);--card:light-dark(#ffffff,#17142a);
+  --vio:light-dark(#6a3fd0,#c4b0ff);--vioFill:light-dark(#7a4ee0,#9a7af0);--vioSoft:light-dark(#e6dcfd,#2e2552);
+  --mintInk:light-dark(#c2397d,#ff9cc6);--peachInk:light-dark(#a8741a,#ffd27a);--glow:light-dark(#ece2ff,#241c48)}
+html[data-theme-name=midautumn]{--icon:"🥮";
+  --bg:light-dark(#fffbf1,#0f1222);--ink:light-dark(#2c2416,#f3eedf);--soft:light-dark(#6b604b,#c2b9a0);--line:light-dark(#f2e8cf,#262a3e);
+  --lav:light-dark(#fdf3d6,#1c2036);--mint:light-dark(#eef2fb,#151b30);--peach:light-dark(#fbeadb,#2a1e16);--card:light-dark(#ffffff,#161a2c);
+  --vio:light-dark(#a8740e,#f5cd6a);--vioFill:light-dark(#b7811a,#d9a93a);--vioSoft:light-dark(#f8e7b8,#33301e);
+  --mintInk:light-dark(#3a5aa8,#a9c0ff);--peachInk:light-dark(#a8541c,#ffb27a);--glow:light-dark(#fdebb6,#262a52)}
+html[data-theme-name=doubleninth]{--icon:"🌼";
+  --bg:light-dark(#fffdf4,#15140d);--ink:light-dark(#2a2714,#f2efdd);--soft:light-dark(#67624a,#c2bca0);--line:light-dark(#efeacf,#2e2b1c);
+  --lav:light-dark(#fdf5d3,#272410);--mint:light-dark(#eaf2e6,#172117);--peach:light-dark(#fbeedd,#2a2015);--card:light-dark(#ffffff,#1c1a12);
+  --vio:light-dark(#9a7400,#f2cf5a);--vioFill:light-dark(#b08a0a,#d6b232);--vioSoft:light-dark(#f8ebb5,#3a3214);
+  --mintInk:light-dark(#4a7a52,#a3d4ab);--peachInk:light-dark(#b8661a,#ffbe7a);--glow:light-dark(#fbedb4,#302a10)}
+html[data-theme-name=newyear]{--icon:"🎆";
+  --bg:light-dark(#fbfbff,#0c0f1f);--ink:light-dark(#191d33,#eef0fb);--soft:light-dark(#575c78,#b3b8d6);--line:light-dark(#e6e8f5,#232842);
+  --lav:light-dark(#fbf3d9,#22213a);--mint:light-dark(#eceefe,#161b36);--peach:light-dark(#f6ecfd,#221a36);--card:light-dark(#ffffff,#141830);
+  --vio:light-dark(#a37a00,#f5cd5a);--vioFill:light-dark(#b88a0c,#d9ab2a);--vioSoft:light-dark(#f8ebbb,#3a3418);
+  --mintInk:light-dark(#3a4fc4,#a3b1ff);--peachInk:light-dark(#8a3fc4,#d2a9ff);--glow:light-dark(#efe6ff,#1d2350)}
+html[data-theme-name=valentine]{--icon:"💝";
+  --bg:light-dark(#fffafb,#1a0f14);--ink:light-dark(#331a24,#fbedf2);--soft:light-dark(#755664,#d3b3c1);--line:light-dark(#f6e2e9,#3a2230);
+  --lav:light-dark(#fde8ef,#2e1622);--mint:light-dark(#fff0e8,#2a1a16);--peach:light-dark(#f6ecfb,#24182e);--card:light-dark(#ffffff,#22121a);
+  --vio:light-dark(#c42a5f,#ff8fb3);--vioFill:light-dark(#d23a6e,#e2588a);--vioSoft:light-dark(#fbd9e5,#4a1a2e);
+  --mintInk:light-dark(#c25a3a,#ffab8f);--peachInk:light-dark(#7a3fae,#d2a9ff);--glow:light-dark(#fde0ea,#3a1426)}
+html[data-theme-name=stpatrick]{--icon:"☘️";
+  --bg:light-dark(#f8fdf8,#0e170f);--ink:light-dark(#16291a,#e9f6ea);--soft:light-dark(#51695a,#a9c4ae);--line:light-dark(#dfeee1,#21342a);
+  --lav:light-dark(#e4f5e7,#13291a);--mint:light-dark(#fff6dd,#29240f);--peach:light-dark(#eef6e1,#1c2614);--card:light-dark(#ffffff,#13201a);
+  --vio:light-dark(#1e8a46,#7fe0a0);--vioFill:light-dark(#22994e,#3fb86a);--vioSoft:light-dark(#d4f0dc,#1a3a24);
+  --mintInk:light-dark(#a37a00,#f5cd5a);--peachInk:light-dark(#4f7a1e,#b6dc7f);--glow:light-dark(#d8f3df,#143020)}
+html[data-theme-name=july4]{--icon:"🎆";
+  --bg:light-dark(#fbfcff,#0d1224);--ink:light-dark(#141c38,#eef1fb);--soft:light-dark(#545d7d,#b3bbd8);--line:light-dark(#e3e8f5,#222a45);
+  --lav:light-dark(#e8eefc,#16203e);--mint:light-dark(#fdebec,#2e1519);--peach:light-dark(#f2f4fb,#1a2034);--card:light-dark(#ffffff,#141a30);
+  --vio:light-dark(#2742a8,#9fb3ff);--vioFill:light-dark(#2f4fc0,#5c78e6);--vioSoft:light-dark(#dbe3fb,#1f2c58);
+  --mintInk:light-dark(#c4232f,#ff8f97);--peachInk:light-dark(#2742a8,#9fb3ff);--glow:light-dark(#e1e8fd,#1a2552)}
+
+/* ---------- hero corner art + evening stars ---------- */
+.hero{position:relative}
+.hero > *:not(.sky){position:relative;z-index:1}
+.art{position:absolute !important;right:0;top:clamp(28px,5vw,52px);width:clamp(84px,15vw,168px);aspect-ratio:1;pointer-events:none;opacity:.95}
+.art:empty{display:none}
+.art svg{width:100%;height:100%;display:block;filter:drop-shadow(0 8px 14px rgba(0,0,0,.10));animation:artbob 5s ease-in-out infinite}
+@keyframes artbob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+.hero.has-art h1,.hero.has-art .role{padding-right:clamp(90px,17vw,180px)}
+.sky{position:absolute;inset:-20px 0 0;pointer-events:none;display:none;z-index:0}
+html[data-time=evening]:not([data-eye=on]) .sky{display:block}
+.sky i{position:absolute;width:3px;height:3px;border-radius:50%;background:light-dark(#b9a8ff,#fff6d8);box-shadow:0 0 6px light-dark(#b9a8ff,#fff6d8);animation:twinkle 3.2s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@media(max-width:760px){.hero.has-art .tags,.hero.has-art .links{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.art svg,.sky i{animation:none}}

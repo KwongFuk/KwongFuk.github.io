@@ -1,0 +1,52 @@
+/* Seasonal / holiday / monochrome theme layer. Layout lives in style.css; this file only overrides tokens and adds light decoration.
+   html[data-season]  : default | winter        (set by theme.js from the visitor's local date)
+   html[data-holiday] : none | christmas         (Dec 20 – Jan 1)
+   html[data-weather] : clear | snow | rain      (current weather in Clemson, SC)
+   html[data-mono]    : on                       (black & white version, toggled in the bar) */
+
+/* ---------- Winter: snowy ground, icy panels, violet kept as the accent ---------- */
+html[data-season=winter]{
+  --bg:light-dark(#f8fafe,#0e1322);--ink:light-dark(#1a2033,#eef1fb);--soft:light-dark(#566079,#b4bdd6);--line:light-dark(#e1e7f3,#252d45);
+  --lav:light-dark(#eeeefe,#1b1d36);--mint:light-dark(#e7f3fb,#132234);--peach:light-dark(#f1f2fa,#1d2033);--card:light-dark(#ffffff,#161c2e);
+  --vio:light-dark(#5a3ccf,#b4a2ff);--vioFill:light-dark(#6a4ad8,#8a72f0);--vioSoft:light-dark(#e4defb,#2a2650);
+  --mintInk:light-dark(#1f6fa8,#8cc8f2);--peachInk:light-dark(#4b5578,#c3cae4);
+  --shadow:light-dark(0 6px 22px rgba(60,80,160,.10),0 6px 22px rgba(0,0,0,.4));
+}
+html[data-season=winter] body{
+  background:
+    radial-gradient(1200px 380px at 50% -120px,light-dark(#e6edfb,#1a2340),transparent 70%),
+    var(--bg);
+}
+html[data-season=winter] .bar .name::before{content:"❄";width:auto;height:auto;background:none;color:var(--vio);font-size:16px;line-height:1}
+
+/* ---------- Christmas: small red / green touches on top of winter ---------- */
+html[data-holiday=christmas]{
+  --peach:light-dark(#fdeeee,#2c1719);--peachInk:light-dark(#b8323a,#ff9a9f);
+  --mint:light-dark(#e8f5ec,#13241a);--mintInk:light-dark(#1d7a45,#7fd9a3);
+}
+html[data-holiday=christmas] .tags span:nth-child(3){background:var(--peach);color:var(--peachInk)}
+.greet{display:none}
+html[data-holiday=christmas] .greet{display:inline-flex;align-items:center;gap:8px;margin:14px 0 0;font:500 14px Fredoka,sans-serif;color:var(--peachInk);background:var(--peach);border-radius:999px;padding:5px 14px}
+
+/* ---------- Snow canvas ---------- */
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* ---------- Theme toggle in the bar ---------- */
+.modebtn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;font:600 13px Fredoka,sans-serif;padding:4px 12px;min-height:34px;cursor:pointer;white-space:nowrap}
+.modebtn:hover{border-color:var(--vioFill);color:var(--vio)}
+.modebtn:focus-visible{outline:3px solid var(--vioFill);outline-offset:2px}
+
+/* ---------- Black & white version (wins over every season / holiday) ---------- */
+html[data-mono=on]{
+  --bg:light-dark(#ffffff,#0d0d0d);--ink:light-dark(#111111,#f2f2f2);--soft:light-dark(#555555,#b0b0b0);--line:light-dark(#e3e3e3,#2a2a2a);
+  --lav:light-dark(#f3f3f3,#1b1b1b);--mint:light-dark(#f3f3f3,#1b1b1b);--peach:light-dark(#f3f3f3,#1b1b1b);--card:light-dark(#ffffff,#161616);
+  --vio:light-dark(#111111,#f2f2f2);--vioFill:light-dark(#111111,#f2f2f2);--vioSoft:light-dark(#e9e9e9,#262626);
+  --mintInk:var(--ink);--peachInk:var(--ink);--shadow:none;
+}
+html[data-mono=on] body{background:var(--bg)}
+html[data-mono=on] .btn.v,html[data-mono=on] .plinks a.code{color:var(--bg)}
+html[data-mono=on] .thumb img{filter:grayscale(1)}
+html[data-mono=on] .pub{border:1px solid var(--line)}
+html[data-mono=on] .bar .name::before{content:"";width:11px;height:11px;background:var(--ink);border-radius:50%}
+html[data-mono=on] .greet{background:transparent;border:1px solid var(--line);color:var(--ink)}
+html[data-mono=on] #snow{display:none}

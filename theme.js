@@ -5,6 +5,7 @@
      US        New Year (Dec 31 – Jan 2) · Valentine's (Feb 13–14) · St. Patrick's (Mar 16–17) · Fourth of July (Jul 2–4)
                · Halloween (Oct 24–31) · Thanksgiving (its Mon–Sun) · Christmas (Dec 20–30)
      time      morning 05–11 · noon 11–17 · evening 17–05 (dark)
+   Visitors only get a light/dark button (🌙/☀️); it holds until the next automatic morning/noon/evening change.
    Internal control: edit CONFIG below, or preview privately with ?preview=<theme>[,<morning|noon|evening>][,eye] (not saved). */
 (function () {
   var CONFIG = { theme: null, time: null, eye: false };   // e.g. { theme: 'midautumn', time: 'evening', eye: false }
@@ -95,14 +96,39 @@
     var t = eastern(), pv = (q.get('preview') || '').split(',');
     var theme = CONFIG.theme || (ART[pv[0]] || pv[0] === 'default' ? pv[0] : null) || autoTheme(t);
     var time = CONFIG.time || (['morning', 'noon', 'evening'].indexOf(pv[1]) >= 0 ? pv[1] : null) || autoTime(t);
+    // visitor's light/dark button: lasts until the automatic time of day changes, then auto takes over again
+    var ov = readOverride(t) || memo;
+    if (ov === 'dark' && time !== 'evening') time = 'evening';
+    if (ov === 'light' && time === 'evening') time = 'noon';
     var eye = CONFIG.eye || pv.indexOf('eye') >= 0;
     if (theme === cur.theme && time === cur.time && eye === cur.eye) return;
     cur = { theme: theme, time: time, eye: eye };
     root.dataset.themeName = theme; root.dataset.time = time;
     if (eye) root.dataset.eye = 'on'; else delete root.dataset.eye;
     if (GREET[theme] && !eye) root.dataset.greet = theme; else delete root.dataset.greet;
-    decorate(t); fx.set(eye ? 'none' : particleFor(theme, time));
+    decorate(t); fx.set(eye ? 'none' : particleFor(theme, time)); syncBtn();
   }
+  function stamp(t) { return t.y + '-' + t.m + '-' + t.d + '-' + autoTime(t); }
+  function readOverride(t) {
+    try { var o = JSON.parse(localStorage.getItem('gg-scheme') || 'null'); if (o && o.at === stamp(t)) return o.mode; localStorage.removeItem('gg-scheme'); } catch (e) {}
+    return null;
+  }
+  function syncBtn() {
+    var b = document.getElementById('dm'); if (!b) return;
+    var dark = cur.time === 'evening';
+    b.textContent = dark ? '☀️' : '🌙';
+    b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    b.title = b.getAttribute('aria-label');
+  }
+  function toggleScheme() {
+    var t = eastern(), mode = cur.time === 'evening' ? 'light' : 'dark';
+    var auto = autoTime(t) === 'evening' ? 'dark' : 'light';
+    try { if (mode === auto) localStorage.removeItem('gg-scheme'); else localStorage.setItem('gg-scheme', JSON.stringify({ mode: mode, at: stamp(t) })); } catch (e) {}
+    if (mode !== auto && !readOverride(t)) memo = mode;          // storage blocked: keep the choice for this page view
+    else memo = null;
+    cur = {}; apply();
+  }
+  var memo = null;
   function decorate(t) {
     var hero = document.querySelector('.hero'); if (!hero) return;
     var g = hero.querySelector('.greet'); if (g) g.textContent = GREET[cur.theme] || '';
@@ -218,7 +244,10 @@
 
   try { localStorage.removeItem('gg-theme'); localStorage.removeItem('gg-mono'); } catch (e) {}   // clear choices saved by the old picker
   apply();
-  document.addEventListener('DOMContentLoaded', function () { cur = {}; apply(); weather(); });
+  document.addEventListener('DOMContentLoaded', function () {
+    var b = document.getElementById('dm'); if (b) b.addEventListener('click', toggleScheme);
+    cur = {}; apply(); weather();
+  });
   setInterval(apply, 5 * 60 * 1000);
   window.__autoTheme = autoTheme;
 })();
